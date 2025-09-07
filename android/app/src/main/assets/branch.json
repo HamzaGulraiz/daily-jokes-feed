@@ -1,0 +1,10 @@
+{
+    "expo": {
+      "scheme": "thatissodad",
+      "deepLinking": true,
+      "android": {
+        "package": "com.dailyjokesfeed"
+      }
+    }
+  }
+  

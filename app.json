@@ -1,0 +1,77 @@
+{
+  "expo": {
+    "name": "Daily Dad Jokes -That's So Dad",
+    "slug": "daily-dad-jokes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/person.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "scheme": "thatissodad",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dailyjokesfeed",
+      "entitlements": {
+        "aps-environment": "production"
+      },
+      "googleServicesFile": "./GoogleService-Info.plist"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/person.png",
+        "backgroundColor": "#203E54"
+      },
+      "icon": "./assets/person.png",
+      "googleServicesFile": "./google-services.json",
+      "package": "com.dailyjokesfeed"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/person.png",
+          "color": "#203E54"
+        }
+      ],
+      [
+        "@react-native-firebase/crashlytics",
+        {
+          "crashlytics_debug_enabled": true
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./src/assets/bg1.jpg",
+          "imageWidth": 200
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./src/assets/fonts/DynaPuff_Condensed-SemiBold.ttf",
+            "./src/assets/fonts/CaramelMilk.otf"
+          ]
+        }
+      ]
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "6c4e1b40-fd00-47f3-93ab-754f17a1c2eb"
+      }
+    },
+    "owner": "ios_ninja"
+  }
+}
