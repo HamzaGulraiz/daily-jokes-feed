@@ -3,7 +3,7 @@ import React from "react";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useNavigation } from "expo-router";
 
-const Header = ({ title = "Home", textBlack = false, goBack }) => {
+const Header = ({ title = "Home", textBlack = false, goBack }: { title: string, textBlack?: boolean, goBack?: () => void }) => {
   const navigation = useNavigation();
   return (
     <View style={styles.container}>

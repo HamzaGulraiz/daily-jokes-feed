@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import { AntDesign } from "@expo/vector-icons";
 
-export default function JokeSuccessModal({ onClose }) {
+export default function JokeSuccessModal({ onClose }: { onClose: (value: boolean) => void }) {
   return (
     <SafeAreaView style={styles.overlay}>
       <View style={styles.modalContainer}>

@@ -12,10 +12,10 @@ export default function PrivacyPolicy() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <LogoHeader textBlack  />
-      <Header title="Privacy Policy" textBlack  goBack={()=>{
-         route.push("/settings");
-      }}/>
+      <LogoHeader textBlack />
+      <Header title="Privacy Policy" textBlack goBack={() => {
+        route.push("/settings");
+      }} />
       <WebView
         style={styles.webView}
         source={{ html: abc }}

@@ -14,9 +14,9 @@ export default function TermsAndCondition() {
     <SafeAreaView style={styles.container}>
       <LogoHeader textBlack />
       <Header title="Terms And Condition" textBlack
-       goBack={()=>{
-        route.push("/settings");
-     }}
+        goBack={() => {
+          route.push("/settings");
+        }}
       />
       <WebView
         style={styles.webView}

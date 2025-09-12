@@ -1,17 +1,15 @@
-import { Platform, ScrollView, StyleSheet, View } from "react-native";
+import { Platform, ScrollView, StyleSheet, View, ViewStyle } from "react-native";
 import React from "react";
 import { BACKGROUND_COLOR } from "../helper/constant";
 import { StatusBar } from "expo-status-bar";
 
 const Background = ({
   children,
-  statusBarBGColor = BACKGROUND_COLOR,
-  avoidKeyboard = false,
   swipeAbleScreens = false,
-  showsVerticalScrollIndicator = false,
   containerStyle,
-}) => {
-  const Container = avoidKeyboard ? View : View;
+}: { children: any, swipeAbleScreens?: boolean, containerStyle?: ViewStyle }) => {
+  const Container = View;
+  // const Container = avoidKeyboard ? View : View;
   const content = (
     <View style={styles.wrapper}>
       {swipeAbleScreens ? (
@@ -38,10 +36,6 @@ const Background = ({
     <>
       <StatusBar style="light" />
       <Container
-        showsVerticalScrollIndicator={showsVerticalScrollIndicator}
-        bounces={false}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ ...styles.mainContainer, ...containerStyle }}
         style={{ ...styles.mainContainer, ...containerStyle }}
       >
         {content}

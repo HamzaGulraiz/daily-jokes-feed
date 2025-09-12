@@ -12,6 +12,7 @@ export const DB = {
 export const STORAGE_KEYS = {
   USER_DATA: "@user_data",
   JOKES_DATA: "@jokes_data",
+  STORE_DATA: "@store_data", // Added for store data caching
   LAST_SYNC: "@last_sync",
   MUTATION_QUEUE: "@mutation_queue",
   APP_OPEN_COUNT: "@APP_OPEN_COUNT",

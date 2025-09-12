@@ -5,7 +5,7 @@ import {
   Modal,
   TouchableOpacity,
 } from "react-native";
-import { Tabs } from "expo-router";
+import { router, Tabs } from "expo-router";
 import * as Notifications from "expo-notifications";
 import { BACKGROUND_COLOR, DB } from "../../helper/constant";
 import { Ionicons } from "@expo/vector-icons";
@@ -32,7 +32,7 @@ export default () => {
 
   useEffect(() => {
     const unsubscribe = onMessage(
-      messaging(getApp()),
+      messaging(),
       async (remoteMessage) => {
         await Notifications.scheduleNotificationAsync({
           content: {
@@ -46,13 +46,13 @@ export default () => {
     return unsubscribe;
   }, []);
 
-  onNotificationOpenedApp(messaging(getApp()), () => {
+  onNotificationOpenedApp(messaging(), () => {
     setTimeout(() => {
       router.replace("/"); // Navigate to root/index
     }, 400);
   });
   // Set the background message handler
-  setBackgroundMessageHandler(messaging(getApp()), async (remoteMessage) => {
+  setBackgroundMessageHandler(messaging(), async (remoteMessage) => {
     // Process the background message here
   });
 
@@ -62,7 +62,7 @@ export default () => {
       shouldPlaySound: true,
       shouldSetBadge: true,
       priority: 1,
-    }),
+    } as any),
   });
 
   if (Platform.OS === "android") {
@@ -74,7 +74,7 @@ export default () => {
     });
   }
 
-  const submitJokes = async (jokeDetail) => {
+  const submitJokes = async (jokeDetail: any) => {
     const isOnline = await hasInternetConnection();
     if (!isOnline) {
       showToast("No internet available");

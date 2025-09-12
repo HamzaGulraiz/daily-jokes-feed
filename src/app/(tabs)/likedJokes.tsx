@@ -32,30 +32,16 @@ import { Ionicons } from "@expo/vector-icons";
 import { DB, DOODLE_BACKGROUND } from "../../helper/constant";
 import { DOODLE } from "../../assets/doodle/doodle";
 import { useNavigation } from "expo-router";
+import { RootState } from "~/store/store";
 
-// Import the 12 background images
-// const backgrounds = [
-//   require("../../assets/bg1.jpg"),
-//   require("../../assets/bg2.jpg"),
-//   require("../../assets/bg3.jpg"),
-//   require("../../assets/bg4.jpg"),
-//   require("../../assets/bg5.jpg"),
-//   require("../../assets/bg6.jpg"),
-//   require("../../assets/bg7.jpg"),
-//   require("../../assets/bg8.jpg"),
-//   require("../../assets/bg9.jpg"),
-//   require("../../assets/bg10.jpg"),
-//   require("../../assets/bg11.jpg"),
-//   require("../../assets/bg12.jpg"),
-// ];
 
 const { width: screenWidth } = Dimensions.get("window");
 const CARD_MARGIN = 10;
 const CARD_WIDTH = (screenWidth - CARD_MARGIN * 3) * 0.45; // 45% width with margins
 
 const SavedJokes = () => {
-  const navigation = useNavigation();
-  const { user, jokeList } = useSelector((state) => state.user);
+  const navigation = useNavigation<any>();
+  const { user, jokeList } = useSelector((state: RootState) => state.user);
   const [savedData, setSavedData] = useState(user.savedJokes);
   const [isLoading, setIsLoading] = useState(false);
   const [currentPages, setCurrentPages] = useState({});
@@ -66,7 +52,7 @@ const SavedJokes = () => {
     if (!user.savedJokes || !jokeList) return;
 
     // Map saved jokes and inject background from jokeList
-    const enrichedSavedData = user.savedJokes.map((savedJoke) => {
+    const enrichedSavedData = user.savedJokes.map((savedJoke: any) => {
       const match = jokeList.find((j) => j.id === savedJoke.id);
       return {
         ...savedJoke,
@@ -78,48 +64,19 @@ const SavedJokes = () => {
     setSavedData(enrichedSavedData);
   }, [user.savedJokes, jokeList]);
 
-  // const onPressUnsave = async (joke) => {
-  //   setIsLoading(true);
-  //   try {
-  //     // Remove from saved data
-  //     const updatedLikesData = savedData.filter((item) => item.id !== joke.id);
-  //     const usersCollection = collection(db, DB.user);
-  //     const q = query(usersCollection, where("deviceId", "==", user.deviceId));
-  //     const querySnapshot = await getDocs(q);
-  //     const userDoc = querySnapshot.docs[0];
 
-  //     await updateDoc(userDoc.ref, {
-  //       savedJokes: updatedLikesData,
-  //     });
-  //     // Save to Redux
-  //     dispatch(setUser({ ...user, savedJokes: updatedLikesData }));
-  //     setSavedData(updatedLikesData);
-  //   } catch (error) {
-  //     console.error("Error unsaving joke:", error);
-  //     Alert.alert("Error", "Failed to unsave joke. Please try again.");
-  //   }
-  //   setIsLoading(false);
-  // };
-
-  // const onPressShare = (jokeText) => {
-  //   Share.share({
-  //     message: jokeText,
-  //     title: "Daily Dad Jokes - That's So Dad",
-  //   });
-  // };
-
-  const goToCard = (id) => {
+  const goToCard = (id: any) => {
     navigation.navigate("index", { id: id });
   };
 
-  const handlePageChange = (jokeId, pageIndex) => {
+  const handlePageChange = (jokeId: string, pageIndex: number) => {
     setCurrentPages((prev) => ({
       ...prev,
       [jokeId]: pageIndex,
     }));
   };
 
-  const renderJokeCard = ({ item, index }) => {
+  const renderJokeCard = ({ item, index }: any) => {
     const jokeText = item.joke.replace(/\\n/g, "\n");
 
     // Split joke into setup and punchline
@@ -128,14 +85,14 @@ const SavedJokes = () => {
     const punchline = jokeParts.slice(1).join("?").trim();
 
     // Get current page from state (defaults to 0)
-    const currentPage = currentPages[item.id] || 0;
+    // const currentPage = currentPages[item.id] || 0;
 
     return (
       <View id={index.toString()} style={[styles.cardContainer]}>
         <ImageBackground
           style={styles.card}
           source={item.background ? { uri: item.background } : DOODLE[1]}
-          resizeMode="cover"
+          resizeMode='cover'
         >
           <View style={styles.cardContent}>
             {/* Joke Content with ScrollView */}
@@ -154,7 +111,7 @@ const SavedJokes = () => {
                 onMomentumScrollEnd={(event) => {
                   const pageIndex = Math.round(
                     event.nativeEvent.contentOffset.x /
-                      event.nativeEvent.layoutMeasurement.width
+                    event.nativeEvent.layoutMeasurement.width
                   );
                   handlePageChange(item.id, pageIndex);
                 }}
@@ -284,6 +241,7 @@ const styles = StyleSheet.create({
     width: "100%",
     minHeight: 180,
     justifyContent: "space-between",
+    overflow: 'hidden',
   },
   cardContent: {
     flex: 1,

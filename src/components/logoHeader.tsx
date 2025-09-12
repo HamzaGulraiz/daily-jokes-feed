@@ -2,10 +2,9 @@ import { Image, StyleSheet, Text, View } from "react-native";
 import React from "react";
 import { CARD_BACKGROUND } from "../helper/constant";
 import { SVG } from "../assets/svg/svg";
+import headerIcon from "../assets/person1.png";
 
-const headerIcon = require("../assets/person1.png");
-
-const LogoHeader = ({ textBlack = false }) => {
+const LogoHeader = ({ textBlack = false }: { textBlack?: boolean }) => {
   return (
     <View style={styles.container}>
       <View style={styles.outerLayer}>

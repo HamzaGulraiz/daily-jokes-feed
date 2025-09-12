@@ -1,15 +1,18 @@
 // app/_layout.js
 import { Slot } from "expo-router";
 import { Provider } from "react-redux";
-import { store } from "../store";
+import { store } from "../store/store";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
-import { ActivityIndicator, ImageBackground, Text, View } from "react-native";
+import {
+  Image,
+  View,
+} from "react-native";
 import { useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
-const backgroud = require("../assets/bubble-blue.jpg");
+import backgroud from "../assets/ee2.png";
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -28,21 +31,30 @@ export default function RootLayout() {
     return (
       <>
         <StatusBar style="light" />
-        <View style={{ flex: 1 }}>
-          <ImageBackground
+        <View
+          style={{
+            flex: 1,
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: "white",
+          }}
+        >
+          <Image
+            style={{
+              height: 400,
+              width: 400,
+            }}
+            resizeMode="contain"
+            source={backgroud}
+          />
+          <View
             style={{
               flex: 1,
-              justifyContent: "center",
+              position: "absolute",
               alignItems: "center",
+              bottom: 300,
             }}
-            resizeMode="cover"
-            source={backgroud}
-          >
-            <ActivityIndicator size="large" color={"#fff"} />
-            <Text style={{ fontSize: 20, color: "white", marginTop: 20 }}>
-              Loading...
-            </Text>
-          </ImageBackground>
+          ></View>
         </View>
       </>
     );

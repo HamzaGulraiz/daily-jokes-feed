@@ -1,8 +1,14 @@
 import Toast from "react-native-simple-toast";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import NetInfo from "@react-native-community/netinfo";
+import moment from "moment";
 
-const showToast = (message) => {
+// Alternative using moment (if you're already using it)
+const formatJokeDateWithMoment = (timestamp: number): string => {
+  return moment(timestamp).format("MMMM D, YYYY [at] h:mm:ss A [UTC]Z");
+};
+
+const showToast = (message: string) => {
   Toast.show(message, Toast.LONG, {
     tapToDismissEnabled: true,
   });
@@ -11,11 +17,11 @@ const showToast = (message) => {
 // Helper function to check internet connection
 const hasInternetConnection = async () => {
   const state = await NetInfo.fetch();
-  return state.isConnected && state.isInternetReachable;
+  return state.isConnected;
 };
 
 // Helper to save data to AsyncStorage
-const saveToStorage = async (key, data) => {
+const saveToStorage = async (key: string, data: any) => {
   try {
     await AsyncStorage.setItem(key, JSON.stringify(data));
   } catch (error) {
@@ -24,7 +30,7 @@ const saveToStorage = async (key, data) => {
 };
 
 // Helper to get data from AsyncStorage
-const getFromStorage = async (key) => {
+const getFromStorage = async (key: string) => {
   try {
     const data = await AsyncStorage.getItem(key);
     return data ? JSON.parse(data) : null;
@@ -34,4 +40,10 @@ const getFromStorage = async (key) => {
   }
 };
 
-export { getFromStorage, saveToStorage, hasInternetConnection, showToast };
+export {
+  getFromStorage,
+  saveToStorage,
+  hasInternetConnection,
+  showToast,
+  formatJokeDateWithMoment,
+};

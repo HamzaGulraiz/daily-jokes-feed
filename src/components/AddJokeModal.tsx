@@ -11,11 +11,21 @@ import {
   Image,
   Alert,
 } from "react-native";
-import { AntDesign } from "@expo/vector-icons";
+import AntDesign from "@expo/vector-icons/AntDesign";
 import { useSelector } from "react-redux";
+import { RootState } from "~/store/store";
+import { FontAwesome } from "@expo/vector-icons";
 
-export default function AddJokeModal({ onClose }) {
-  const { user } = useSelector((state) => state.user);
+export default function AddJokeModal({ onClose }: {
+  onClose: (value: boolean | string | {
+    jokeText: string
+    name: string
+    email: string
+    phone: string
+    deviceId: string | null
+  }) => void
+}) {
+  const { user } = useSelector((state: RootState) => state.user);
   const [jokeText, setJokeText] = useState("");
   const [punchline, setPunchline] = useState("");
   const [name, setName] = useState("");
@@ -24,7 +34,7 @@ export default function AddJokeModal({ onClose }) {
   const [phone, setPhone] = useState("");
   const [jokeError, setJokeError] = useState("");
 
-  const filterInput = (text, allowQuestionMark = false) => {
+  const filterInput = (text: string, allowQuestionMark = false) => {
     // Remove characters that are not allowed
     let filtered = text.replace(/[^a-zA-Z0-9\s,.!'-]/g, "");
 
@@ -63,7 +73,7 @@ export default function AddJokeModal({ onClose }) {
     });
   };
 
-  const validateEmail = (text) => {
+  const validateEmail = (text: string) => {
     let reg = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w\w+)+$/;
     if (reg.test(text) === false) {
       setEmail(text);
@@ -173,13 +183,13 @@ export default function AddJokeModal({ onClose }) {
         {/* Error Message */}
         {jokeError ? (
           <View style={styles.errorContainer}>
-            <AntDesign name="exclamationcircle" size={16} color="#fff" />
+            <FontAwesome name="exclamation-circle" size={16} color="black" />
             <Text style={styles.errorText}>{jokeError}</Text>
           </View>
         ) : null}
         {emailError && (
           <View style={styles.errorContainer}>
-            <AntDesign name="exclamationcircle" size={16} color="#fff" />
+            <FontAwesome name="exclamation-circle" size={16} color="black" />
             <Text style={styles.errorText}>
               Please enter a valid email address
             </Text>

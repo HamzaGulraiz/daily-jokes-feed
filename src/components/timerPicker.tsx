@@ -1,10 +1,11 @@
 import { AntDesign } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet } from "react-native";
+import { StyleSheet, ViewStyle } from "react-native";
 import { Dropdown } from "react-native-element-dropdown";
 import { timeArr } from "../helper/constant";
+import { ITimerPickerProps } from "~/@types/global";
 
-const TimePicker = ({ selectedTime, onTimeSelect, style, isSettings }) => {
+const TimePicker = ({ selectedTime, onTimeSelect, style, isSettings }: ITimerPickerProps) => {
   return (
     <Dropdown
       style={[
@@ -14,6 +15,7 @@ const TimePicker = ({ selectedTime, onTimeSelect, style, isSettings }) => {
       ]}
       containerStyle={{
         ...styles.containerStyle,
+        //@ts-ignore
         fontSize: isSettings ? 10 : 16,
       }}
       placeholderStyle={{

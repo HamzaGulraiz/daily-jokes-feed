@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   View,
   Text,
@@ -8,79 +8,19 @@ import {
   Linking,
   Image,
 } from "react-native";
-import { collection, getDocs } from "firebase/firestore";
-import { FIREBASE_DB } from "../../../firebaseConfig";
 import Background from "../../components/background";
 import LogoHeader from "../../components/logoHeader";
 import Header from "../../components/header";
 import CLoader from "../../components/CLoader";
-import { DB } from "../../helper/constant";
-import { hasInternetConnection } from "../../helper/helper";
-import { useFocusEffect } from "expo-router";
-import NetInfo from "@react-native-community/netinfo";
+import { RootState } from "~/store/store";
+import { useSelector } from "react-redux";
 
 function StoreScreen() {
-  const [storeData, setStoreData] = useState([]);
+  const { storeList } = useSelector((state: RootState) => state.user);
+  const [storeData, setStoreData] = useState(storeList);
   const [isLoader, setIsLoader] = useState(false);
 
-  const lastFetch = useRef(0); // timestamp of last successful fetch
-
-  const canFetch = () => {
-    const now = Date.now();
-    if (now - lastFetch.current < 5000) return false; // 5 s cool-down
-    lastFetch.current = now;
-    return true;
-  };
-
-  const getStorage = async () => {
-    if (!canFetch()) return; // respect cool-down
-    const isOnline = await hasInternetConnection();
-    if (!isOnline) return;
-
-    setIsLoader(true);
-    const snap = await getDocs(collection(FIREBASE_DB, DB.store));
-    const sorted = snap.docs
-      .map((d) => ({ id: d.id, ...d.data() }))
-      .sort((a, b) => Number(a.sort) - Number(b.sort));
-    setStoreData(sorted);
-    setIsLoader(false);
-  };
-
-  /* ---- auto-load on focus / back-online ---- */
-  useFocusEffect(
-    useCallback(() => {
-      getStorage();
-      const unsub = NetInfo.addEventListener((state) => {
-        if (state.isInternetReachable) getStorage();
-      });
-      return () => unsub();
-    }, [])
-  );
-
-  useEffect(() => {
-    getStorage();
-  }, []);
-
-  // const getStorage = async () => {
-  //   const isOnline = await hasInternetConnection();
-  //   if (!isOnline) return;
-  //   setIsLoader(true);
-  //   const querySnapshot = await getDocs(collection(FIREBASE_DB, DB.store));
-  //   const docs = querySnapshot.docs;
-  //   const storeData = docs.map((doc) => {
-  //     return { id: doc.id, ...doc.data() };
-  //   });
-  //   // Sort the storeData array based on the 'sort' field, converting it to a number for comparison
-  //   const sortedStoreData = storeData.sort((a, b) => {
-  //     return Number(a.sort) - Number(b.sort);
-  //   });
-
-  //   // Set the sorted data
-  //   setStoreData(sortedStoreData);
-  //   setIsLoader(false);
-  // };
-
-  const renderItem = ({ item, index }) => {
+  const renderItem = ({ item, index }: any) => {
     return (
       <View
         style={[
@@ -120,10 +60,10 @@ function StoreScreen() {
       <View style={styles.cotainer}>
         <FlatList
           data={storeData}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item: any) => item.id}
           numColumns={2}
           renderItem={renderItem}
-          showVerticalScrollIndicator={false}
+          // showVerticalScrollIndicator={false}
           contentContainerStyle={styles.contentContainerStyle}
           columnWrapperStyle={styles.columnWrapper}
         />

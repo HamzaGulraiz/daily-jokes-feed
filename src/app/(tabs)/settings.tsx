@@ -23,6 +23,7 @@ import { Ionicons, MaterialCommunityIcons, Octicons } from "@expo/vector-icons";
 import TimePicker from "../../components/timerPicker";
 import Switch from "react-native-switch-toggle";
 import { hasInternetConnection, showToast } from "../../helper/helper";
+import { RootState } from "~/store/store";
 
 function settings() {
   const {
@@ -34,16 +35,15 @@ function settings() {
     icon,
     listItemrowInnerContainer,
     listItemTitle,
-    listItemTitleContainer,
     divider,
     title,
   } = styles;
   const dispatch = useDispatch();
-  const { user } = useSelector((state) => state.user);
+  const { user } = useSelector((state: RootState) => state.user);
   const [notificationTimeModal, setNotificationTimeModal] = useState(false);
   const [isEnabled, setIsEnabled] = useState(false);
   const [notifyTime, setNotifyTime] = useState(user.notificationTime);
-  const [tempTime, setTempTime] = useState(null);
+  const [tempTime, setTempTime] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const db = FIREBASE_DB;
 
@@ -54,7 +54,7 @@ function settings() {
     fetchData();
   }, []);
 
-  const updateNotificationTimer = async (time) => {
+  const updateNotificationTimer = async (time: string) => {
     const isOnline = await hasInternetConnection();
     if (!isOnline) {
       showToast("No internet available");
@@ -158,7 +158,7 @@ function settings() {
             <TouchableOpacity
               style={{
                 paddingHorizontal: 16,
-                paddingVertical: 6,
+                paddingVertical: 4,
                 backgroundColor: "white",
                 borderRadius: 15,
               }}
@@ -211,10 +211,10 @@ function settings() {
                   const lbl = timeArr.find(
                     (t) => t.value === twelveHour
                   )?.label;
-                  setTempTime(lbl);
-                  // updateNotificationTimer(value);
+                  if (lbl)
+                    updateNotificationTimer(lbl)
+                  // setTempTime(lbl);
                 }}
-                isOpen={notificationTimeModal}
                 isSettings={true}
               />
             </TouchableOpacity>
