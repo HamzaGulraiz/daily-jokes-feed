@@ -811,7 +811,6 @@ const Home = () => {
     return (
       <View key={index} style={styles.cardContainer}>
         <ImageBackground
-
           source={item.background ? { uri: item.background } : DOODLE[1]}
           resizeMode="contain"
           style={styles.card}
@@ -1092,6 +1091,9 @@ const styles = StyleSheet.create({
     fontSize: 50,
     fontFamily: "CaramelMilk",
     textAlign: "center",
+    width: "100%",
+    paddingHorizontal: 10,
+    paddingVertical: 15,
     textShadowColor: "rgba(0, 0, 0, 0.75)",
     textShadowOffset: { width: 4, height: 4 },
     textShadowRadius: 4,
@@ -1134,11 +1136,12 @@ const styles = StyleSheet.create({
   actionButton: {},
   jokeScrollContainer: {
     flex: 1,
+
   },
   jokePage: {
     justifyContent: "center",
     alignItems: "center",
-    paddingHorizontal: 20,
+    paddingHorizontal: 10,
   },
   pageIndicatorContainer: {
     position: "absolute",

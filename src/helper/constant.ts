@@ -6,7 +6,7 @@ export const DB = {
   jokes: "new-jokes",
   user: "new-users",
   userJoke: "user-joke",
-  store: "store",
+  store: "new-store",
 };
 
 export const STORAGE_KEYS = {

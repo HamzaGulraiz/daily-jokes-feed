@@ -24,6 +24,7 @@ import TimePicker from "../../components/timerPicker";
 import Switch from "react-native-switch-toggle";
 import { hasInternetConnection, showToast } from "../../helper/helper";
 import { RootState } from "~/store/store";
+import TimeBottomSheet from "~/components/timeBottomSheet";
 
 function settings() {
   const {
@@ -44,6 +45,7 @@ function settings() {
   const [isEnabled, setIsEnabled] = useState(false);
   const [notifyTime, setNotifyTime] = useState(user.notificationTime);
   const [tempTime, setTempTime] = useState<string | null>(null);
+  const [datePick, setDatePick] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const db = FIREBASE_DB;
 
@@ -204,7 +206,15 @@ function settings() {
                 />
                 <Text style={listItemTitle}>Set Notification Time</Text>
               </View>
-              <TimePicker
+              <TimeBottomSheet
+                notifyTime={notifyTime}
+                suppliedTime={notifyTime}
+                setNotifyTime={(time) => updateNotificationTimer(time)}
+                datePick={datePick}
+                setDatePick={setDatePick}
+                isSettings
+              />
+              {/* <TimePicker
                 style={{ width: 75, height: 25 }}
                 selectedTime={notifyTime}
                 onTimeSelect={(twelveHour) => {
@@ -216,7 +226,7 @@ function settings() {
                   // setTempTime(lbl);
                 }}
                 isSettings={true}
-              />
+              /> */}
             </TouchableOpacity>
             <View
               style={[

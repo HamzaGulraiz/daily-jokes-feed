@@ -11,7 +11,7 @@ import {
   TouchableOpacity,
   Linking,
 } from "react-native";
-import { AntDesign, Feather, FontAwesome, Ionicons } from "@expo/vector-icons";
+import { AntDesign, Entypo, Feather, FontAwesome, Ionicons } from "@expo/vector-icons";
 import * as Notifications from "expo-notifications";
 import { FIREBASE_DB, } from "../../firebaseConfig";
 import {
@@ -48,8 +48,12 @@ import CLoader from "../components/CLoader";
 import person from '../assets/App.png'
 import background from "../assets/ee2.png"
 import background1 from "../assets/bubble-blue.jpg"
+import DatePicker from "react-native-date-picker";
 
-
+import {
+  MaterialIcons,
+} from "@expo/vector-icons";
+import TimeBottomSheet from "~/components/timeBottomSheet";
 export default () => {
   const router = useRouter();
   const dispatch = useDispatch();
@@ -66,6 +70,7 @@ export default () => {
     notificationTime: ''
   });
   const [isEnabled, setIsEnabled] = useState(false);
+  const [datePick, setDatePick] = useState(false);
   const [notifyTime, setNotifyTime] = useState("1 pm");
   const db = FIREBASE_DB;
 
@@ -329,7 +334,15 @@ export default () => {
                   WHAT TIME WOULD YOU LIKE TO LAUGH?
                 </Text>
                 <Text style={styles.welcomeContent}>Notification time</Text>
-                <TimePicker
+
+                <TimeBottomSheet
+                  notifyTime={notifyTime}
+                  suppliedTime={notifyTime}
+                  setNotifyTime={(time) => setNotifyTime(time)}
+                  datePick={datePick}
+                  setDatePick={setDatePick}
+                />
+                {/* <TimePicker
                   selectedTime={notifyTime}
                   onTimeSelect={(twelveHour) => {
 
@@ -340,7 +353,7 @@ export default () => {
                       setNotifyTime(lbl)
 
                   }}
-                />
+                /> */}
               </View>
 
               <View style={styles.notificationContainer}>
