@@ -24,7 +24,7 @@ const TimePicker = ({ selectedTime, onTimeSelect, style, isSettings }: ITimerPic
       }}
       selectedTextStyle={{
         ...styles.selectedTextStyle,
-        fontSize: isSettings ? 10 : 16,
+        fontSize: isSettings ? 12 : 16,
       }}
       activeColor={"#d6d6d6"}
       data={timeArr}
@@ -54,7 +54,6 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     backgroundColor: "white",
     color: "black",
-    fontWeight: "600",
     overflow: "hidden",
   },
   placeholderStyle: {

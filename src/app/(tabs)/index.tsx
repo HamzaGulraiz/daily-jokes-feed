@@ -1086,6 +1086,11 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     fontSize: 12,
   },
+  jokePage: {
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 10,
+  },
   jokeText: {
     color: "#FFFFFF",
     fontSize: 50,
@@ -1094,9 +1099,6 @@ const styles = StyleSheet.create({
     width: "100%",
     paddingHorizontal: 10,
     paddingVertical: 15,
-    textShadowColor: "rgba(0, 0, 0, 0.75)",
-    textShadowOffset: { width: 4, height: 4 },
-    textShadowRadius: 4,
   },
   shopContainer: {
     flexDirection: "row",
@@ -1138,11 +1140,7 @@ const styles = StyleSheet.create({
     flex: 1,
 
   },
-  jokePage: {
-    justifyContent: "center",
-    alignItems: "center",
-    paddingHorizontal: 10,
-  },
+
   pageIndicatorContainer: {
     position: "absolute",
     top: "35%",

@@ -206,16 +206,16 @@ function settings() {
                 />
                 <Text style={listItemTitle}>Set Notification Time</Text>
               </View>
-              <TimeBottomSheet
+              {/* <TimeBottomSheet
                 notifyTime={notifyTime}
                 suppliedTime={notifyTime}
                 setNotifyTime={(time) => updateNotificationTimer(time)}
                 datePick={datePick}
                 setDatePick={setDatePick}
                 isSettings
-              />
-              {/* <TimePicker
-                style={{ width: 75, height: 25 }}
+              /> */}
+              <TimePicker
+                style={{ width: 90, height: 25 }}
                 selectedTime={notifyTime}
                 onTimeSelect={(twelveHour) => {
                   const lbl = timeArr.find(
@@ -226,7 +226,7 @@ function settings() {
                   // setTempTime(lbl);
                 }}
                 isSettings={true}
-              /> */}
+              />
             </TouchableOpacity>
             <View
               style={[
@@ -248,7 +248,7 @@ function settings() {
                 <Switch
                   switchOn={isEnabled}
                   containerStyle={{
-                    width: 75,
+                    width: 90,
                     height: 25,
                     borderRadius: 15,
                   }}

@@ -335,14 +335,14 @@ export default () => {
                 </Text>
                 <Text style={styles.welcomeContent}>Notification time</Text>
 
-                <TimeBottomSheet
+                {/* <TimeBottomSheet
                   notifyTime={notifyTime}
                   suppliedTime={notifyTime}
                   setNotifyTime={(time) => setNotifyTime(time)}
                   datePick={datePick}
                   setDatePick={setDatePick}
-                />
-                {/* <TimePicker
+                /> */}
+                <TimePicker
                   selectedTime={notifyTime}
                   onTimeSelect={(twelveHour) => {
 
@@ -353,7 +353,7 @@ export default () => {
                       setNotifyTime(lbl)
 
                   }}
-                /> */}
+                />
               </View>
 
               <View style={styles.notificationContainer}>

@@ -223,7 +223,6 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: CARD_MARGIN,
     paddingVertical: 10,
-
     flexGrow: 1,
   },
   row: {
@@ -240,31 +239,36 @@ const styles = StyleSheet.create({
   card: {
     width: "100%",
     minHeight: 180,
-    justifyContent: "space-between",
+    // justifyContent: "space-between",
     overflow: 'hidden',
   },
   cardContent: {
     flex: 1,
-    padding: 15,
-    justifyContent: "space-between",
+    // padding: 15,
+    // justifyContent: "space-between",
     backgroundColor: "rgba(0, 0, 0, 0.4)",
   },
   jokeContainer: {
     flex: 1,
+    // justifyContent: "center",
+    // alignItems: "center",
+    // minHeight: 120,
+  },
+  jokePage: {
+    flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    minHeight: 120,
+    // paddingHorizontal: 10,
   },
   jokeText: {
     color: "#FFFFFF",
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: "600",
     textAlign: "center",
     fontFamily: "CaramelMilk",
-    lineHeight: 22,
-    textShadowColor: "rgba(0, 0, 0, 0.75)",
-    textShadowOffset: { width: 3, height: 3 },
-    textShadowRadius: 4,
+    width: "100%",
+    paddingHorizontal: 8,
+    paddingVertical: 15,
   },
   tapToRevealContainer: {
     marginTop: 10,
@@ -315,12 +319,7 @@ const styles = StyleSheet.create({
   jokeScrollContainer: {
     flex: 1,
   },
-  jokePage: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    paddingHorizontal: 10,
-  },
+
   pageIndicatorContainer: {
     position: "absolute",
     top: "-30%",

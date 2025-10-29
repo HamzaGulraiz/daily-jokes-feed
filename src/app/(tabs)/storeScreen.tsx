@@ -22,7 +22,8 @@ function StoreScreen() {
 
   const renderItem = ({ item, index }: any) => {
     return (
-      <View
+      <TouchableOpacity
+        onPress={() => Linking.openURL(item.url)}
         style={[
           styles.flatListContainer,
           {
@@ -37,8 +38,8 @@ function StoreScreen() {
             <Image source={{ uri: item.image }} style={styles.imageStyle} />
           </View>
         </View>
-        <TouchableOpacity
-          onPress={() => Linking.openURL(item.url)}
+        <View
+
           style={styles.buttonStyle}
         >
           <Text
@@ -48,8 +49,8 @@ function StoreScreen() {
           >
             {item.title}
           </Text>
-        </TouchableOpacity>
-      </View>
+        </View>
+      </TouchableOpacity>
     );
   };
 
